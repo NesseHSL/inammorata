@@ -30,12 +30,13 @@
       '#innamo-cc p{margin:0 0 16px}' +
       '#innamo-cc .cc-btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}' +
       '#innamo-cc button{font-family:inherit;font-size:11px;letter-spacing:.2em;text-transform:uppercase;' +
-      'padding:11px 22px;cursor:pointer;border:1px solid #F3EBDD;background:transparent;color:#F3EBDD}' +
-      '#innamo-cc button.cc-yes{background:#B5603A;border-color:#B5603A;color:#fff}';
+      'padding:9px 18px;cursor:pointer;border:1px solid #F3EBDD;background:transparent;color:#F3EBDD}' +
+      '#innamo-cc button.cc-yes{background:#B5603A;border-color:#B5603A;color:#fff}' +
+      '@media(max-width:600px){#innamo-cc{left:10px;right:10px;bottom:10px;padding:12px 14px;font-size:13px;line-height:1.4}#innamo-cc p{margin:0 0 9px}#innamo-cc .cc-btns{flex-wrap:nowrap}#innamo-cc button{flex:1;padding:9px 8px}}';
     document.head.appendChild(css);
     var d = document.createElement('div'); d.id = 'innamo-cc';
     d.setAttribute('role', 'dialog'); d.setAttribute('aria-label', 'Cookie preferences');
-    d.innerHTML = '<p>We use a small number of cookies to understand how people find us through our ads. ' +
+    d.innerHTML = '<p>May we use a few cookies to see how people find us through our ads? ' +
       'Nothing is set unless you say yes.</p><div class="cc-btns">' +
       '<button type="button" class="cc-no">Decline</button><button type="button" class="cc-yes">Accept</button></div>';
     document.body.appendChild(d);

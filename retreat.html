@@ -6,13 +6,13 @@
   <link rel="preload" href="/fonts/lejour-serif.otf" as="font" type="font/otf" crossorigin>
   <link rel="canonical" href="https://www.innamo.travel/retreat">
   <meta property="og:title" content="Wine &amp; Wellness Retreat: Pilates and wine in Tuscany | Innamo">
-  <meta property="og:description" content="A six-day Wine &amp; Wellness Retreat in the Tuscan hills, in partnership with HerSpace London. Pilates by day, wine by night, at a private villa near Siena.">
+  <meta property="og:description" content="A six-day Wine &amp; Wellness Retreat in the Tuscan hills, in partnership with HerSpace London. Pilates by day, wine by night, at a private villa near Florence and Siena.">
   <meta property="og:url" content="https://www.innamo.travel/retreat">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Innamo">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Event", "name": "Wine & Wellness Retreat, Tuscany", "description": "Six days and five nights at Villa Cecconi, a restored medieval watchtower near Siena: twice-daily Pilates-based movement, villa dinners, a private guided tour of Siena and wine tasting at Antinori. Run by Innamo Travel with HerSpace London.", "startDate": "2027-05-09", "endDate": "2027-05-14", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "image": ["https://www.innamo.travel/retreat-villa-hero.jpg", "https://www.innamo.travel/retreat-header-poster.jpg"], "location": {"@type": "Place", "name": "Villa Cecconi", "address": {"@type": "PostalAddress", "addressLocality": "Siena", "addressRegion": "Tuscany", "addressCountry": "IT"}}, "organizer": [{"@type": "TravelAgency", "name": "Innamo", "url": "https://www.innamo.travel/"}, {"@type": "Organization", "name": "HerSpace London", "url": "https://www.herspaceldn.com/"}], "performer": {"@type": "Organization", "name": "HerSpace London", "url": "https://www.herspaceldn.com/"}, "offers": {"@type": "AggregateOffer", "priceCurrency": "GBP", "lowPrice": "3850", "highPrice": "4850", "offerCount": "2", "availability": "https://schema.org/InStock", "validFrom": "2026-09-01", "url": "https://www.innamo.travel/retreat/investment"}, "url": "https://www.innamo.travel/retreat"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Event", "name": "Wine & Wellness Retreat, Tuscany", "description": "Six days and five nights at Villa Cecconi, a restored medieval watchtower near Florence and Siena: twice-daily Pilates-based movement, villa dinners, a private guided tour of Siena and wine tasting at Antinori. Run by Innamo Travel with HerSpace London.", "startDate": "2027-05-09", "endDate": "2027-05-14", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "image": ["https://www.innamo.travel/retreat-villa-hero.jpg", "https://www.innamo.travel/retreat-header-poster.jpg"], "location": {"@type": "Place", "name": "Villa Cecconi", "address": {"@type": "PostalAddress", "addressLocality": "Siena", "addressRegion": "Tuscany", "addressCountry": "IT"}}, "organizer": [{"@type": "TravelAgency", "name": "Innamo", "url": "https://www.innamo.travel/"}, {"@type": "Organization", "name": "HerSpace London", "url": "https://www.herspaceldn.com/"}], "performer": {"@type": "Organization", "name": "HerSpace London", "url": "https://www.herspaceldn.com/"}, "offers": {"@type": "AggregateOffer", "priceCurrency": "GBP", "lowPrice": "3850", "highPrice": "4850", "offerCount": "2", "availability": "https://schema.org/InStock", "validFrom": "2026-09-01", "url": "https://www.innamo.travel/retreat/investment"}, "url": "https://www.innamo.travel/retreat"}</script>
   <title>Pilates &amp; Wine Retreat in Tuscany, May 2027 | Innamo</title>
-  <meta name="description" content="A six-day Wine &amp; Wellness Retreat in the Tuscan hills, in partnership with HerSpace London. Pilates by day, wine by night, at a private villa near Siena.">
+  <meta name="description" content="A six-day Wine &amp; Wellness Retreat in the Tuscan hills, in partnership with HerSpace London. Pilates by day, wine by night, at a private villa near Florence and Siena.">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -288,6 +288,20 @@
     }
 
     /* SCROLL ANIMATIONS */
+    /* RHYTHM + WEEK */
+    .r-week { background: var(--cream-mid); padding: 100px 40px; }
+    .r-week-head { text-align: center; max-width: 640px; margin: 0 auto 56px; }
+    .r-week-sub { font-family: var(--font-b); font-size: 1.08rem; line-height: 1.65; margin-top: 16px; color: rgba(44,24,16,0.75); }
+    .r-week-grid { max-width: 1080px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+    .r-week h3 { font-family: var(--font-d); font-style: italic; font-weight: 500; font-size: 1.7rem; margin-bottom: 14px; }
+    .r-week dl > div { padding: 18px 0; border-top: 1px solid rgba(44,24,16,0.16); }
+    .r-week dt { font-family: var(--font-b); font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terra-dark); margin-bottom: 6px; }
+    .r-week dd { font-family: var(--font-b); font-size: 1.08rem; line-height: 1.6; }
+    .r-solo { max-width: 680px; margin: 0 auto; padding: 96px 40px; text-align: center; }
+    .r-solo .r-week-sub { margin-bottom: 32px; }
+    .r-week + .r-solo + .r-cards-section { background: var(--cream-mid); }
+    @media (max-width: 900px) { .r-week-grid { grid-template-columns: 1fr; gap: 56px; } }
+    @media (max-width: 768px) { .r-week { padding: 72px 28px; } .r-solo { padding: 72px 28px; } }
     .fade-up { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
     .fade-up.visible { opacity: 1; transform: translateY(0); }
     .d1 { transition-delay: 0.15s; }
@@ -340,7 +354,7 @@
       <h1 class="r-hero-title">Not just a retreat for<br>your body.<br>A retreat for <em>all</em> of you.</h1>
       <p class="r-hero-sub">Six days at a private Tuscan villa: Pilates and barre at sunrise, wine at sunset, and everything soft and slow in between.</p>
       <a href="/retreat/investment#register" class="r-hero-cta">Book Your Retreat</a>
-      <p class="r-hero-trust">09&ndash;14 May 2027 &middot; Siena, Italy</p>
+      <p class="r-hero-trust">09&ndash;14 May 2027 &middot; Tuscany, Italy</p>
       <p class="r-hero-offer">From &pound;3,850pp &middot; 30% deposit secures your place</p>
     </div>
   </section>
@@ -348,7 +362,7 @@
   <!-- ABOUT -->
   <section class="r-about">
     <p class="r-eyebrow fade-up">Wine &amp; Wellness Retreat</p>
-    <p class="fade-up d1">Escape to the hills of Tuscany and reset your body, your mind, and your soul. This retreat brings beautiful food and movement together with wine, art, and exploration. It isn&rsquo;t just five-star; it&rsquo;s a chance to properly, utterly free yourself from daily life. Spend six days and five nights at Villa Cecconi, near Siena, and settle into the welcoming, unpretentious, laughter-filled style HerSpace has become known for. It&rsquo;s a week just for you. And you deserve it.</p>
+    <p class="fade-up d1">Escape to the hills of Tuscany and reset your body, your mind, and your soul. This retreat brings beautiful food and movement together with wine, art, and exploration. It isn&rsquo;t just five-star; it&rsquo;s a chance to properly, utterly free yourself from daily life. Spend six days and five nights at Villa Cecconi, near Florence and Siena, and settle into the welcoming, unpretentious, laughter-filled style HerSpace has become known for. It&rsquo;s a week just for you. And you deserve it.</p>
   </section>
 
   <!-- STATS -->
@@ -367,6 +381,47 @@
     </div>
   </div>
 
+  <!-- RHYTHM + WEEK -->
+  <section class="r-week" id="the-week">
+    <div class="r-week-head fade-up">
+      <p class="r-eyebrow">Your Days in Tuscany</p>
+      <h2 class="r-cards-title">Not your usual health retreat.</h2>
+      <p class="r-week-sub">No green juice. No dawn hikes. Just a balanced approach to wellbeing: movement for your body, and good food, good wine, and good company for your soul. All in the most beautiful place on Earth, with hosts who know and love it.</p>
+    </div>
+    <div class="r-week-grid">
+      <div class="fade-up">
+        <h3>The rhythm of a day</h3>
+        <dl>
+          <div><dt>From 7am</dt><dd>Coffee is on, and it stays warm all morning. No small talk required.</dd></div>
+          <div><dt>8am</dt><dd>Pilates with Benji or barre with Nesse. We ask the group the night before what you&rsquo;re in the mood for.</dd></div>
+          <div><dt>After class</dt><dd>A proper breakfast, then the day&rsquo;s adventure. Or the pool. The pool is also an adventure.</dd></div>
+          <div><dt>Early evening</dt><dd>The other class. If the morning was barre, the evening is Pilates.</dd></div>
+          <div><dt>Dinner</dt><dd>One long table, outdoors whenever the Tuscan weather allows.</dd></div>
+        </dl>
+      </div>
+      <div class="fade-up d1">
+        <h3>How the week unfolds</h3>
+        <dl>
+          <div><dt>Arrival</dt><dd>A welcome drink under the canopy, a moment to get to know one another, and a short briefing on the week: how it works, where everything is, and where we keep the wine. Then Bend, Nesse&rsquo;s slow, stretchy flow class, and our first dinner together.</dd></div>
+          <div><dt>The pool day</dt><dd>Nowhere to be, and all day to get there. Lunch is served outdoors.</dd></div>
+          <div><dt>The Siena day</dt><dd>After lunch at the villa, a private walking tour of Siena, then a few hours of your own to wander, shop, and choose somewhere wonderful for dinner (your pick, your bill).</dd></div>
+          <div><dt>The Antinori day</dt><dd>A tasting at one of Italy&rsquo;s most celebrated wine estates, a light lunch back at the villa, and a long dinner to follow.</dd></div>
+          <div><dt>The day you choose</dt><dd>Stay by the pool, or join the optional excursion to Castello di Ama for wine and contemporary art (&pound;120pp).</dd></div>
+          <div><dt>Departure</dt><dd>Breakfast, long goodbyes, and the transfer back to Florence.</dd></div>
+        </dl>
+        <p class="r-week-sub"><em>The order may shuffle a little to suit the weather.</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLO -->
+  <section class="r-solo">
+    <p class="r-eyebrow fade-up">Coming on your own?</p>
+    <h2 class="r-cards-title fade-up">You&rsquo;ll be in excellent company.</h2>
+    <p class="r-week-sub fade-up d1">Have all the time to yourself you like, and a full table whenever you want it. Everyone joins the group WhatsApp before we travel, so you can arrange to meet for the transfer, or for a drink in Florence if you&rsquo;re arriving a day or two early.</p>
+    <a href="https://wa.me/447874490049?text=Hi%20Nesse%2C%20I%27d%20love%20to%20know%20more%20about%20the%20Tuscany%20retreat" target="_blank" rel="noopener" class="btn fade-up d2">Chat to Nesse on WhatsApp</a>
+  </section>
+
   <!-- CARDS -->
   <section class="r-cards-section">
     <div class="r-cards-head fade-up">
@@ -380,7 +435,7 @@
         <div class="r-card-body">
           <p class="r-card-eyebrow">Where You&rsquo;ll Stay</p>
           <h3 class="r-card-title">The Villa</h3>
-          <p class="r-card-desc">A restored medieval watchtower and its grounds, near Siena.</p>
+          <p class="r-card-desc">A restored medieval watchtower and its grounds in Tuscany, near Florence and Siena.</p>
           <span class="r-card-link">Discover the villa</span>
         </div>
       </a>
@@ -400,7 +455,7 @@
         <div class="r-card-body">
           <p class="r-card-eyebrow">What You&rsquo;ll Taste</p>
           <h3 class="r-card-title">The Food &amp; Wine</h3>
-          <p class="r-card-desc">Long villa dinners, a day in Siena, and two Chianti wine tastings.</p>
+          <p class="r-card-desc">Long villa dinners, an afternoon in Siena, and a Chianti wine tasting.</p>
           <span class="r-card-link">Discover food &amp; wine</span>
         </div>
       </a>
@@ -469,7 +524,7 @@
 
   <!-- FINAL CTA -->
   <section class="r-final">
-    <p class="r-final-eyebrow fade-up">Just 8 rooms in one private villa.</p>
+    <p class="r-final-eyebrow fade-up">Body, soul, and a little wine</p>
     <p class="r-final-title fade-up d1">Your week in Tuscany is waiting. Come and take it.</p>
     <div class="r-final-btns fade-up d2">
       <a href="/retreat/investment#register" class="btn">Book Your Retreat</a>
