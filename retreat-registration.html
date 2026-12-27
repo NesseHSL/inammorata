@@ -216,13 +216,11 @@
           <input type="radio" name="roomType" value="shared" required>
           <span class="rf-radio-title">Shared Occupancy</span>
           <span class="rf-radio-price">&pound;3,850pp</span>
-          <span class="rf-cb-note rf-early-price" style="font-size:0.8rem;color:var(--terracotta)">&pound;3,465 if you book by 15 December</span>
         </label>
         <label class="rf-radio-card">
           <input type="radio" name="roomType" value="single" required>
           <span class="rf-radio-title">Single Occupancy</span>
           <span class="rf-radio-price">&pound;4,850</span>
-          <span class="rf-cb-note rf-early-price" style="font-size:0.8rem;color:var(--terracotta)">&pound;4,365 if you book by 15 December</span>
         </label>
       </div>
 
@@ -310,19 +308,19 @@
     <div class="rf-section">
       <p class="rf-section-label">Securing Your Place</p>
       <div class="rf-deposit-summary">
-        <p id="rf-early-banner"><strong>Book by 15 December and save 10%</strong>, whether you pay a deposit or in full. Pay in full by 15 December and your Castello di Ama wine tasting is on us too.</p>
+        <p>Choose to pay a 30% deposit followed by two instalments, or pay in full.</p>
       </div>
       <p class="rf-note" style="margin-bottom:10px">How would you like to pay?</p>
       <div class="rf-radio-row" style="margin-bottom:18px">
         <label class="rf-radio-card">
           <input type="radio" name="paymentPlan" value="instalments" required>
           <span class="rf-radio-title">Deposit + Instalments</span>
-          <span class="rf-cb-note" style="font-size:0.8rem;color:rgba(44,24,16,0.6)">40% now (non-refundable), 30% by 15 Feb, 30% by 30 Mar</span>
+          <span class="rf-cb-note" style="font-size:0.8rem;color:rgba(44,24,16,0.6)">30% now (non-refundable), 35% by 15 Feb, 35% by 1 Apr</span>
         </label>
         <label class="rf-radio-card">
           <input type="radio" name="paymentPlan" value="full" required>
           <span class="rf-radio-title">Pay in Full</span>
-          <span class="rf-cb-note rf-full-perk" style="font-size:0.8rem;color:rgba(44,24,16,0.6)">By 15 Dec: 10% off plus a free Castello di Ama tasting</span>
+          <span class="rf-cb-note" style="font-size:0.8rem;color:rgba(44,24,16,0.6)">Pay the full retreat fee now</span>
         </label>
       </div>
       <div class="rf-deposit-summary" id="rf-schedule" style="display:none"></div>
@@ -396,21 +394,13 @@
 
   // Keep in sync with api/register-retreat-details.js
   const PRICES = { shared: 3850, single: 4850 };
-  const EARLY_BIRD_ENDS = new Date('2026-12-16T00:00:00Z'); // end of 15 Dec 2026, London time
-  const isEarlyBird = () => new Date() < EARLY_BIRD_ENDS;
   const gbp = n => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
   function quote(room, plan){
-    const early = isEarlyBird();
-    const total = early ? PRICES[room] * 0.9 : PRICES[room];
-    if(plan === 'full') return { early, total, dueNow: total };
-    const deposit = Math.round(total * 40) / 100;
-    const instalment = Math.round(total * 30) / 100;
-    return { early, total, dueNow: deposit, instalment };
-  }
-  if(!isEarlyBird()){
-    document.querySelectorAll('.rf-early-price').forEach(el => el.style.display = 'none');
-    document.getElementById('rf-early-banner').textContent = 'Choose to pay a 40% deposit followed by two instalments, or pay in full.';
-    document.querySelector('.rf-full-perk').textContent = 'Pay the full retreat fee now';
+    const total = PRICES[room];
+    if(plan === 'full') return { total, dueNow: total };
+    const deposit = Math.round(total * 30) / 100;
+    const instalment = Math.round(total * 35) / 100;
+    return { total, dueNow: deposit, instalment };
   }
   const scheduleEl = document.getElementById('rf-schedule');
   function updateAmounts(){
@@ -427,11 +417,11 @@
     const label = plan.value === 'full' ? ' due now, in full' : ' deposit due';
     bacsAmountEl.textContent = gbp(q.dueNow) + label;
     cardAmountEl.textContent = gbp(q.dueNow) + label;
-    let html = '<p>Your retreat fee: <span class="rf-deposit-amount">' + gbp(q.total) + '</span>' + (q.early ? ' (10% early booking saving included)' : '') + '</p>';
+    let html = '<p>Your retreat fee: <span class="rf-deposit-amount">' + gbp(q.total) + '</span></p>';
     if(plan.value === 'full'){
-      html += '<p>Paid in full now' + (q.early ? ', and your Castello di Ama wine tasting is on us.' : '.') + '</p>';
+      html += '<p>Paid in full now.</p>';
     } else {
-      html += '<p>' + gbp(q.dueNow) + ' deposit now (non-refundable)<br>' + gbp(q.instalment) + ' by 15 February 2027<br>' + gbp(q.instalment) + ' by 30 March 2027</p>';
+      html += '<p>' + gbp(q.dueNow) + ' deposit now (non-refundable)<br>' + gbp(q.instalment) + ' by 15 February 2027<br>' + gbp(q.instalment) + ' by 1 April 2027</p>';
     }
     scheduleEl.innerHTML = html;
     scheduleEl.style.display = 'block';
