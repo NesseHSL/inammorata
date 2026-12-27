@@ -34,7 +34,7 @@
     d.innerHTML = '<img class="rn-img" src="/retreat-villa-card.jpg" alt="">' +
       '<div class="rn-body"><p class="rn-eye">Tuscany &middot; 9 to 14 May 2027</p>' +
       '<p class="rn-title">Our annual Wine &amp; Wellness Retreat</p>' +
-      '<p class="rn-text">The last few rooms are booking now. Make one yours.</p>' +
+      '<p class="rn-text">Just six rooms left, and booking now. Make one yours.</p>' +
       '<a class="rn-go" href="/retreat">See the retreat</a></div>' +
       '<button type="button" class="rn-x" aria-label="Close">&times;</button>';
     document.body.appendChild(d);
