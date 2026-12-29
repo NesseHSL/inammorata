@@ -628,7 +628,7 @@
     }
     .f-group input::placeholder,
     .f-group textarea::placeholder {
-      color: rgba(245,239,224,0.18);
+      color: rgba(245,239,224,0.42);
     }
     .f-group input:focus,
     .f-group select:focus,
@@ -644,6 +644,15 @@
     }
     .f-group select option { background: var(--espresso); color: var(--cream); }
     .f-group textarea { resize: vertical; min-height: 110px; line-height: 1.75; }
+
+    .f-note {
+      font-family: var(--font-b);
+      font-size: 0.86rem;
+      font-style: italic;
+      line-height: 1.6;
+      color: rgba(245,239,224,0.62);
+      margin: 0;
+    }
 
     .f-submit {
       text-align: center;
@@ -1343,7 +1352,7 @@
 
       <h2 class="enquire-title fade-up">Tell us about your<br>Italian dream.</h2>
       <p class="enquire-sub fade-up d1">We will be in touch within 48 hours</p>
-      <p class="fade-up d1" style="font-family:var(--font-b);font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(245,239,224,0.5);margin:-16px 0 32px;">Or message Nesse directly on <a href="https://wa.me/447874490049" target="_blank" rel="noopener" style="color:rgba(245,239,224,0.75);text-decoration:underline;text-underline-offset:3px;">WhatsApp</a></p>
+      <p class="fade-up d1" style="font-family:var(--font-b);font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(245,239,224,0.5);text-align:center;margin:-16px 0 32px;">Or message Nesse directly on <a href="https://wa.me/447874490049" target="_blank" rel="noopener" style="color:rgba(245,239,224,0.75);text-decoration:underline;text-underline-offset:3px;">WhatsApp</a></p>
 
       <form id="enquiry-form" class="fade-up d2">
 
@@ -1360,8 +1369,29 @@
 
         <div class="f-row">
           <div class="f-group">
+            <label for="f-mobile">Mobile (optional)</label>
+            <input id="f-mobile" name="mobile" type="tel" placeholder="With country code, e.g. +44" autocomplete="tel" maxlength="30" aria-describedby="f-mobile-note">
+            <p class="f-note" id="f-mobile-note">We&rsquo;ll WhatsApp you once we&rsquo;ve replied, so our email doesn&rsquo;t get lost in your junk folder.</p>
+          </div>
+          <div class="f-group">
+            <label for="f-source">How did you hear about us? (optional)</label>
+            <select id="f-source" name="source">
+              <option value="" selected>Select an option</option>
+              <option>Google search</option>
+              <option>Instagram</option>
+              <option>Rick Steves Travel Forum</option>
+              <option>Friend or referral</option>
+              <option>HerSpace London</option>
+              <option>Magazine or blog</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="f-row">
+          <div class="f-group">
             <label for="f-dates">Travel dates</label>
-            <input id="f-dates" name="dates" type="text" placeholder="e.g. September 2026">
+            <input id="f-dates" name="dates" type="text" placeholder="e.g. September 2027">
           </div>
           <div class="f-group">
             <label for="f-dest">Destination</label>
@@ -1407,7 +1437,7 @@
 
         <div id="enquiry-success" style="display:none;text-align:center;padding:24px 0 0;">
           <p style="font-family:var(--font-d);font-size:1.2rem;font-style:italic;color:var(--cream);margin:0 0 8px;">Thank you. Nesse will be in touch within 48 hours.</p>
-          <p style="font-family:var(--font-b);font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(245,239,224,0.45);margin:0;">Check your inbox for a confirmation.</p>
+          <p style="font-family:var(--font-b);font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:rgba(245,239,224,0.45);margin:0;">Check your inbox (and junk folder) for a confirmation.</p>
         </div>
         <div id="enquiry-error" style="display:none;text-align:center;padding:16px 0 0;">
           <p style="font-family:var(--font-b);font-size:0.9rem;color:rgba(245,239,224,0.6);margin:0;">Something went wrong. Please email us directly at <a href="mailto:innamotravel@gmail.com" style="color:var(--terracotta);">innamotravel@gmail.com</a></p>

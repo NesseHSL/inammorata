@@ -19,14 +19,25 @@ export default async function handler(req, res) {
     .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const body = req.body || {};
   const plain = (v) => String(v ?? '').replace(/[\r\n]+/g, ' ').trim().slice(0, 200);
-  const [name, email, dates, destination, tier, dream] =
-    ['name', 'email', 'dates', 'destination', 'tier', 'dream'].map((k) => esc(body[k]));
+  const [name, email, mobile, source, dates, destination, tier, dream] =
+    ['name', 'email', 'mobile', 'source', 'dates', 'destination', 'tier', 'dream'].map((k) => esc(body[k]));
 
   if (!name || !email) {
     return res.status(400).json({ error: 'Name and email are required' });
   }
 
   const firstName = name.split(' ')[0];
+
+  // One-tap WhatsApp link for Nesse, only when the country code is clear
+  const rawMobile = plain(body.mobile).replace(/\(0\)/g, '').replace(/[^\d+]/g, '');
+  let waNumber = '';
+  if (rawMobile.startsWith('+')) waNumber = rawMobile.slice(1);
+  else if (rawMobile.startsWith('00')) waNumber = rawMobile.slice(2);
+  else if (/^07\d{9}$/.test(rawMobile)) waNumber = '44' + rawMobile.slice(1);
+  if (!/^[1-9]\d{7,14}$/.test(waNumber)) waNumber = '';
+  const waText = `Hi ${plain(body.name).split(' ')[0]}, it's Nesse from Innamo. I've just replied to your enquiry by email. If you can't see it, please check your junk folder!`;
+  const waLink = waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent(waText).replace(/'/g, '%27')}` : '';
+
   const calendlyLink = 'https://calendly.com/innamotravel';
 
   // ── Auto-reply to the client ──────────────────────────────────────────────
@@ -64,7 +75,7 @@ export default async function handler(req, res) {
                 Dear ${firstName},
               </p>
               <p style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:rgba(44,24,16,0.82);margin:0 0 20px;">
-                Thank you for reaching out to Innamo. Your enquiry has arrived safely, and Nesse will be in touch personally within 48 hours.
+                Thank you for reaching out to Innamo. Your enquiry has arrived safely, and Nesse will be in touch personally within 48 hours.${mobile ? ' We will also send you a WhatsApp once we have replied, so you know to look out for our email.' : ' If you do not see our reply by then, please check your junk folder.'}
               </p>
               <p style="font-family:Georgia,serif;font-size:16px;line-height:1.8;color:rgba(44,24,16,0.82);margin:0 0 32px;">
                 In the meantime, if you would like to arrange a short exploratory call to talk through what you have in mind, you are very welcome to book a time directly. Calls are available weekdays between 12 and 5pm. For weekend appointments, simply reply to this email.
@@ -138,6 +149,8 @@ export default async function handler(req, res) {
           <tr>
             <td style="background:#fff;padding:36px 40px;">
               <p style="font-family:Georgia,serif;font-size:14px;line-height:1.7;color:#2C1810;margin:0 0 6px;"><strong>Email:</strong> <a href="mailto:${email}" style="color:#C4622D;">${email}</a></p>
+              ${mobile ? `<p style="font-family:Georgia,serif;font-size:14px;line-height:1.7;color:#2C1810;margin:0 0 6px;"><strong>Mobile:</strong> ${mobile}${waLink ? ` &nbsp;&middot;&nbsp; <a href="${waLink}" style="color:#C4622D;">WhatsApp them once you\'ve replied</a>` : ''}</p>` : ''}
+              ${source ? `<p style="font-family:Georgia,serif;font-size:14px;line-height:1.7;color:#2C1810;margin:0 0 6px;"><strong>Heard about us:</strong> ${source}</p>` : ''}
               ${destination ? `<p style="font-family:Georgia,serif;font-size:14px;line-height:1.7;color:#2C1810;margin:0 0 6px;"><strong>Destination:</strong> ${destination}</p>` : ''}
               ${dates ? `<p style="font-family:Georgia,serif;font-size:14px;line-height:1.7;color:#2C1810;margin:0 0 6px;"><strong>Travel dates:</strong> ${dates}</p>` : ''}
               ${tier ? `<p style="font-family:Georgia,serif;font-size:14px;line-height:1.7;color:#2C1810;margin:0 0 6px;"><strong>Service tier:</strong> ${tier}</p>` : ''}
