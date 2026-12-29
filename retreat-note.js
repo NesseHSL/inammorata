@@ -13,8 +13,8 @@
     var css = document.createElement('style');
     css.textContent =
       '#innamo-rn{position:fixed;right:24px;bottom:24px;width:340px;z-index:9990;background:#F5EFE0;color:#2C1810;' +
-      'box-shadow:0 18px 50px rgba(44,24,16,.28);opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}' +
-      '#innamo-rn.on{opacity:1;transform:none}' +
+      'box-shadow:0 18px 50px rgba(44,24,16,.28);opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease,visibility .6s}' +
+      '#innamo-rn.on{opacity:1;visibility:visible;transform:none}' +
       '#innamo-rn .rn-img{display:block;width:100%;height:150px;object-fit:cover}' +
       '#innamo-rn .rn-body{padding:22px 24px 24px}' +
       '#innamo-rn .rn-eye{font:400 11px/1.4 "EB Garamond",Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#A8521F;margin:0 0 8px}' +
@@ -41,8 +41,12 @@
     function close() { snooze(); d.remove(); }
     d.querySelector('.rn-x').onclick = close;
     d.querySelector('.rn-go').addEventListener('click', snooze);
-    document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); } });
-    setTimeout(function () { d.classList.add('on'); }, 40);
+    document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape' && d.classList.contains('on')) { close(); document.removeEventListener('keydown', esc); } });
+    /* Step aside while the enquiry form is on screen, so nobody has to close this to enquire. */
+    var form = document.getElementById('enquire');
+    if (form && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { d.classList.toggle('on', !es[es.length - 1].isIntersecting); }).observe(form);
+    } else setTimeout(function () { d.classList.add('on'); }, 40);
   }
   /* Let people land first, and never stack on top of the cookie question. */
   setTimeout(function wait() {
